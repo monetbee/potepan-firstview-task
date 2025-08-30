@@ -1,11 +1,6 @@
 /* style.css */
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
   font-family: 'Noto Sans JP', sans-serif;
@@ -15,14 +10,9 @@ body {
   font-weight: 400;
 }
 
+img { max-width: 100%; height: auto; display: block; }
 
-img {
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
-
-
+/* ============ Header ============ */
 header.Header {
   background-color: #ffffff;
   color: white;
@@ -33,182 +23,129 @@ header.Header {
   position: relative;
   z-index: 10;
 }
-
-.HeaderLogo img {
-  height: 16px;
-  margin-left: 10px;
-}
-
-.HeaderNav {
-  margin-left: auto; 
-  margin-right: 20px;
-}
-
-
+.HeaderLogo img { height: 16px; margin-left: 10px; }
+.HeaderNav { margin-left: auto; margin-right: 20px; }
 
 .HeaderNav ul {
-  list-style: none;
-  display: flex;
-  gap: 40px; 
-  align-items: center;
-  justify-content: center; 
+  list-style: none; display: flex; gap: 40px;
+  align-items: center; justify-content: center;
 }
-
-
-
-.HeaderNav li {
-  text-align: center;
-}
-
-
-
+.HeaderNav li { text-align: center; }
 .HeaderNav a {
-  display: flex;
-  flex-direction: column;
-  text-decoration: none;
-  color: #333;
-  align-items: center; 
+  display: flex; flex-direction: column;
+  text-decoration: none; color: #333; align-items: center;
 }
-
-
-
-
-.HeaderNav a .en {
-  font-size: 11px; 
-  font-weight: 600; 
-  letter-spacing: 0.5px;
-}
-
-.HeaderNav a .jp {
-  font-size: 9px; 
-  font-weight: 600; 
-  margin-top: 2px;
-}
-
-
-
-.HeaderNav ul {
-  list-style: none;
-  display: flex;
-  gap: 20px;
-}
-
-.HeaderNav ul li a {
-  color: #333;
-  text-decoration: none;
-  font-weight: 500;
-  font-size: 14px;
-  text-align: center;
-  line-height: 1.4;
-}
+.HeaderNav a .en { font-size: 11px; font-weight: 600; letter-spacing: .5px; }
+.HeaderNav a .jp { font-size: 9px; font-weight: 600; margin-top: 2px; }
+.HeaderNav ul { list-style: none; display: flex; gap: 20px; }
+.HeaderNav ul li a { color: #333; text-decoration: none; font-weight: 500; font-size: 14px; text-align: center; line-height: 1.4; }
 
 .HeaderButton {
-  background-color: #f79214;
-  color: #fff;
-  padding: 10px 20px;
-  border-radius: 50px;
-  text-decoration: none;
-  font-weight: 500;
-  font-size: 14px;
+  background-color: #f79214; color: #fff;
+  padding: 10px 20px; border-radius: 50px;
+  text-decoration: none; font-weight: 500; font-size: 14px;
 }
+.HamburgerMenu { display: none; } /* PCでは非表示 */
 
-.HamburgerMenu {
-  display: none; /* PCでは非表示 */
-}
-
-.FirstView {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-}
+/* ============ First View ============ */
+.FirstView { position: relative; width: 100%; overflow: hidden; }
 
 .FirstView__whole-image {
-  width: 100%;
-  height: auto;
-  display: block;
-  max-height: 550px; /* 高さ制限を追加（お好みで調整可） */
-  object-fit: cover;
+  width: 100%; height: auto; display: block;
+  max-height: 550px; object-fit: cover;
 }
 
 .FirstView__triangle {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 0;
-  height: 0;
-  border-left: 320px solid transparent;
-  border-top: 320px solid;
-  border-top-color: transparent;
-  z-index: 2;
+  position: absolute; bottom: 0; right: 0; width: 0; height: 0;
+  border-left: 320px solid transparent; border-top: 320px solid;
+  border-top-color: transparent; z-index: 2;
 }
-
 .FirstView__triangle::before {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 320px;
-  height: 320px;
+  content: ''; position: absolute; bottom: 0; right: 0;
+  width: 320px; height: 320px;
   background: linear-gradient(120deg, #f37c22, #fdc97c);
   clip-path: polygon(100% 0, 100% 100%, 0 100%);
 }
 
-
-
-
-
 .FirstViewContent {
-  position: absolute;
-  top: 50%;
-  left: 5%;
-  transform: translateY(-50%);
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  width: 90%;
-  max-width: 1200px;
-}
-
-.TextBlock {
-  max-width: 500px;
+  position: absolute; top: 50%; left: 5%; transform: translateY(-50%);
+  display: flex; align-items: flex-start; justify-content: space-between;
+  width: 90%; max-width: 1200px;
 }
 
 .FirstViewContent__title {
-  font-size: 32px;
-  font-weight: 700;
-  color: #333;
-  margin-bottom: 20px;
+  font-size: 32px; font-weight: 700; color: #333; margin-bottom: 20px;
 }
-
 .FirstViewContent__button {
-  display: inline-block;
-  background-color: #f79214;
-  color: white;
-  padding: 20px 50px;
-  border-radius: 999px;
-  font-weight: 500;
-  font-size: 16px;
-  text-decoration: none;
-  margin-bottom: 10px;
+  display: inline-block; background-color: #f79214; color: #fff;
+  padding: 20px 50px; border-radius: 999px; font-weight: 500; font-size: 16px;
+  text-decoration: none; margin-bottom: 10px;
 }
+.FirstViewContent__note { font-size: 12px; color: #333; margin-top: 10px; }
 
-.FirstViewContent__note {
-  font-size: 12px;
-  color: #333;
-  margin-top: 10px;
+/* テキスト右側にバッジ。少し上＆少し左へ寄せる */
+.TextBlock {
+  max-width: 500px;
+  position: relative;
+  padding-right: 180px; /* バッジ136px + 余白 */
 }
-
 .FirstViewContent__badge-image {
-  width: 200px;
   position: absolute;
-  top: -40px;
-  left: 370px;
+  top: 8px;         /* 上に寄せる */
+  right: 32px;      /* 右端から内側＝文章側へ */
+  width: 136px; height: auto;
 }
 
 footer {
-  background-color: #ffffff;
-  text-align: center;
-  padding: 20px 0;
-  font-size: 14px;
-  color: #666;
+  background-color: #ffffff; text-align: center; padding: 20px 0;
+  font-size: 14px; color: #666;
+}
+
+/* ===================================================== */
+/* 768px～1100px：文字/ボタン/バッジはPCサイズ据え置き   */
+/* 背景画像だけ width:100% / height:auto で自然に縮む     */
+/* ===================================================== */
+@media (max-width:1100px) and (min-width:768px) {
+  .FirstViewContent__title { font-size: 32px; line-height: 1.3; }
+  .FirstViewContent__button { font-size: 16px; padding: 20px 50px; }
+  .FirstViewContent__badge-image { width: 136px; }
+}
+
+/* ====================== 1100px以下：ハンバーガー ====================== */
+@media (max-width:1100px) {
+  .HeaderNav { display: none; }
+  .HamburgerMenu { display: inline-flex; gap: 6px; flex-direction: column; cursor: pointer; }
+  .HamburgerMenu span { width: 22px; height: 2px; background: #333; display: block; }
+
+  .HeaderNav.is-open {
+    display: block; position: fixed; top: 60px; right: 0; left: 0;
+    background: #fff; padding: 16px; box-shadow: 0 8px 24px rgba(0,0,0,.08); z-index: 1000;
+  }
+  .HeaderNav.is-open ul { display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
+  .HeaderNav.is-open a { padding: 10px 8px; }
+  .HeaderNav.is-open .HeaderButton { width: 100%; text-align: center; padding: 14px 0; font-size: 16px; }
+}
+
+/* ====================== 767px以下：スマホ向け ====================== */
+@media (max-width: 767px) {
+
+  html, body { overflow-x: hidden; }
+
+  header.Header { padding: 12px 16px; }
+  .HeaderButton { padding: 8px 12px; font-size: 12px; }
+  .FirstView__triangle { display: none; }
+
+  .FirstViewContent {
+    position: static; transform: none;
+    width: 100%; max-width: none; padding: 16px; display: block;
+  }
+
+  .FirstViewContent__title { font-size: clamp(20px, 6vw, 28px); line-height: 1.3; }
+  .FirstViewContent__button { display: block; width: 100%; text-align: center; padding: 14px 16px; font-size: 14px; }
+
+  .TextBlock { padding-right: 0; display: block; }
+  .FirstViewContent__badge-image {
+    position: static; transform: none;
+    width: 160px; margin: 12px 0 0 auto; display: block; /* 下に回して右寄せ */
+  }
 }
