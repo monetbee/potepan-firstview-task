@@ -24,27 +24,67 @@ header.Header {
   z-index: 10;
 }
 .HeaderLogo img { height: 16px; margin-left: 10px; }
-.HeaderNav { margin-left: auto; margin-right: 20px; }
+
+/* ★ 修正ポイント：.HeaderNav 自体を flex にして UL とボタンを横並びに */
+.HeaderNav {
+  margin-left: auto;
+  margin-right: 20px;
+  display: flex;              /* 横並び */
+  align-items: center;
+  gap: 24px;                  /* UL とボタンの間隔 */
+}
 
 .HeaderNav ul {
-  list-style: none; display: flex; gap: 40px;
-  align-items: center; justify-content: center;
+  list-style: none;
+  display: flex;
+  gap: 32px;                  /* リンク同士の間隔 */
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
 }
-.HeaderNav li { text-align: center; }
-.HeaderNav a {
-  display: flex; flex-direction: column;
-  text-decoration: none; color: #333; align-items: center;
-}
-.HeaderNav a .en { font-size: 11px; font-weight: 600; letter-spacing: .5px; }
-.HeaderNav a .jp { font-size: 9px; font-weight: 600; margin-top: 2px; }
-.HeaderNav ul { list-style: none; display: flex; gap: 20px; }
-.HeaderNav ul li a { color: #333; text-decoration: none; font-weight: 500; font-size: 14px; text-align: center; line-height: 1.4; }
 
-.HeaderButton {
-  background-color: #f79214; color: #fff;
-  padding: 10px 20px; border-radius: 50px;
-  text-decoration: none; font-weight: 500; font-size: 14px;
+.HeaderNav li { text-align: center; }
+
+/* 通常のリンク（英/日2行）だけに適用 */
+.HeaderNav a:not(.HeaderButton) {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: #333;
+  align-items: center;
 }
+
+/* 通常リンク用の細かい文字サイズ指定も同じく */
+.HeaderNav ul li a:not(.HeaderButton) {
+  color: #333;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.HeaderNav .HeaderButton {
+  display: inline-block;
+  background-color: #f79214;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1;
+  text-decoration: none;
+}
+
+/* リンク内の英字・日本語部分 */
+.HeaderNav a:not(.HeaderButton) .en {
+  font-size: 11px; font-weight: 600; letter-spacing: .5px;
+}
+.HeaderNav a:not(.HeaderButton) .jp {
+  font-size: 9px; font-weight: 600; margin-top: 2px;
+}
+
 .HamburgerMenu { display: none; } /* PCでは非表示 */
 
 /* ============ First View ============ */
